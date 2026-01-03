@@ -1,0 +1,60 @@
+﻿@model IEnumerable<Project.Models.Delivery>
+@{
+    ViewData["Title"] = "Index";
+    ViewData["BodyClass"] = "main-page";
+}
+<h2>Deliveries</h2>
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DeliveryDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OrderId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CourierId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Address)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DeliveryDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OrderId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CourierId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Address)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.DeliveryId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.DeliveryId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.DeliveryId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+<div class="mt-3">
+    <a asp-controller="Admins" asp-action="Index" class="btn btn-primary">Back to Panel</a>
+</div>

@@ -1,0 +1,31 @@
+﻿@model IEnumerable<Project.Models.Delivery>
+@{
+    ViewData["Title"] = "Index";
+    ViewData["BodyClass"] = "main-page";
+}
+<h2>My Deliveries</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Status</th>
+            <th>Delivery Date</th>
+            <th>Order ID</th>
+            <th>Address</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Status</td>
+                <td>@item.DeliveryDate</td>
+                <td>@item.OrderId</td>
+                <td>@item.Address</td>
+                <td>
+                    <a asp-action="EditDelivery" asp-route-id="@item.DeliveryId">Edit</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

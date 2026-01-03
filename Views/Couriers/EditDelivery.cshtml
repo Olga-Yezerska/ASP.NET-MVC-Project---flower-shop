@@ -1,0 +1,19 @@
+﻿@model Project.Models.Delivery
+@{
+    ViewData["Title"] = "Index";
+    ViewData["BodyClass"] = "main-page";
+}
+<h2>Edit Delivery Status</h2>
+<form asp-action="EditDelivery" method="post">
+    <input type="hidden" asp-for="DeliveryId" />
+
+    <div class="form-group">
+        <label asp-for="Status" class="control-label"></label>
+        <select asp-for="Status" class="form-control">
+            <option value="Pending">Pending</option>
+            <option value="In Transit">In Transit</option>
+            <option value="Delivered">Delivered</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary mt-3">Save</button>
+</form>

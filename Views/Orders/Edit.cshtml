@@ -1,0 +1,95 @@
+﻿@model Project.Models.Order
+
+@{
+    ViewData["Title"] = "Edit";
+    ViewData["BodyClass"] = "main-page";
+
+    bool canEdit = !(Model.Status == "Completed" || Model.Status == "Cancelled" || Model.OrderDate < DateTime.Now.AddYears(-1));
+}
+
+<h2>Edit Order</h2>
+
+@if (!canEdit)
+{
+    <div class="alert alert-danger">This order cannot be edited.</div>
+}
+
+@foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+{
+    <div class="alert alert-danger">@error.ErrorMessage</div>
+}
+
+<h4>Order Details</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="OrderId" />
+
+            <div class="form-group">
+                <label asp-for="Status" class="control-label"></label>
+                @if (canEdit)
+                {
+                    <input asp-for="Status" class="form-control" />
+                }
+                else
+                {
+                    <input asp-for="Status" class="form-control" readonly />
+                }
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+            <p></p>
+            <div class="form-group">
+                <label asp-for="OrderDate" class="control-label"></label>
+                <input asp-for="OrderDate" class="form-control" readonly />
+            </div>
+            <p></p>
+            <div class="form-group">
+                <label asp-for="TotalAmount" class="control-label"></label>
+                <p class="form-control-plaintext">@Html.DisplayFor(model => model.TotalAmount)</p>
+            </div>
+            <p></p>
+            <div class="form-group">
+                <label asp-for="Address" class="control-label"></label>
+                @if (canEdit)
+                {
+                    <input asp-for="Address" class="form-control" />
+                }
+                else
+                {
+                    <input asp-for="Address" class="form-control" readonly />
+                }
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+            <p></p>
+            <div class="form-group">
+                <label asp-for="ClientId" class="control-label"></label>
+                @if (canEdit)
+                {
+                    <select asp-for="ClientId" class="form-control" asp-items="ViewBag.ClientId"></select>
+                }
+                else
+                {
+                    <select asp-for="ClientId" class="form-control" asp-items="ViewBag.ClientId" disabled></select>
+                }
+            </div>
+            <p></p>
+            @if (canEdit)
+            {
+                <div class="form-group">
+                    <input type="submit" value="Save" class="btn btn-primary" />
+                </div>
+            }
+        </form>
+    </div>
+</div>
+<p></p>
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

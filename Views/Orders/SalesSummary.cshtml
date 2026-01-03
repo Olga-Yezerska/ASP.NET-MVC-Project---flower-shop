@@ -1,0 +1,25 @@
+﻿@{
+    ViewData["Title"] = "Sales Summary";
+    ViewData["BodyClass"] = "main-page";
+}
+
+<h2>Sales Summary</h2>
+<form method="get" asp-action="SalesSummary">
+    <label>Start Date:</label>
+    <input type="date" name="startDate" value="@ViewBag.StartDate" />
+
+    <label>End Date:</label>
+    <input type="date" name="endDate" value="@ViewBag.EndDate" />
+
+    <button type="submit" class="btn btn-primary">Calculate</button>
+</form>
+@if (ViewBag.TotalAmount != null)
+{
+    <h4>
+        <p></p>
+        Total amount for selected period:
+        <span style="color:#344F1F; font-weight:bold;">
+            @ViewBag.TotalAmount ₴
+        </span>
+    </h4>
+}

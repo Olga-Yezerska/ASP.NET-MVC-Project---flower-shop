@@ -1,0 +1,43 @@
+﻿@model IEnumerable<Project.Models.Review>
+@{
+    ViewData["Title"] = "My Reviews";
+    ViewData["BodyClass"] = "main-page";
+}
+<h2>My Reviews</h2>
+    <div>
+        <h4>Add New Review</h4>
+        <form asp-action="AddReview" method="post">
+            <div class="form-group">
+                <label>Rating (1-5)</label>
+                <input type="number" name="rating" class="form-control" />
+                @Html.ValidationMessage("Rating", "", new { @class = "text-danger" })
+            </div>
+            <div class="form-group mt-2">
+                <label>Comment</label>
+                <textarea name="comment" class="form-control"></textarea>
+                @Html.ValidationMessage("Comment", "", new { @class = "text-danger" })
+            </div>
+            <button type="submit" class="btn btn-primary mt-2">Add Review</button>
+        </form>
+    </div>
+<hr />
+@if (!Model.Any())
+{
+    <p>You haven’t left any reviews yet.</p>
+}
+else
+{
+    foreach (var review in Model)
+    {
+        <div class="card mb-3 p-3">
+            <h5> @review.Rate / 5</h5>
+            <p>@review.Comment</p>
+            <small>Review ID: @review.ReviewId</small>
+        </div>
+    }
+}
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

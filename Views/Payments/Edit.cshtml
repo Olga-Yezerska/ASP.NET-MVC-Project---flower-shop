@@ -1,0 +1,67 @@
+﻿@model Project.Models.Payment
+
+@{
+    ViewData["Title"] = "Edit";
+    ViewData["BodyClass"] = "main-page";
+}
+
+<h2>Edit</h2>
+
+<h4>Payment</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="PaymentId" />
+            <div class="form-group">
+                <label asp-for="Method" class="control-label"></label>
+                <select asp-for="Method" class="form-control">
+                    <option value="Card">Credit / Debit Card</option>
+                    <option value="Cash">Cash on Delivery</option>
+                    <option value="PayPal">PayPal</option>
+                </select>
+                <span asp-validation-for="Method" class="text-danger"></span>
+            </div>
+            <p></p>
+            <div class="form-group">
+                <label asp-for="Amount" class="control-label"></label>
+                <p class="form-control-plaintext">@Html.DisplayFor(model => model.Amount)</p>
+            </div>
+            <p></p>
+            <div class="form-group">
+                <label asp-for="PaymentDate" class="control-label"></label>
+                <input asp-for="PaymentDate" class="form-control" readonly />
+                <span asp-validation-for="PaymentDate" class="text-danger"></span>
+            </div>
+            <p></p>
+            <div class="form-group">
+                <label asp-for="Status" class="control-label"></label>
+                <select asp-for="Status" class="form-control">
+                    <option value="Pending">Pending</option>
+                    <option value="In Transit">In Transit</option>
+                    <option value="Delivered">Delivered</option>
+                </select>
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+            <p></p>
+            <div class="form-group">
+                <label asp-for="OrderId" class="control-label"></label>
+                <input asp-for="OrderId" class="form-control" readonly />
+                <span asp-validation-for="OrderId" class="text-danger"></span>
+            </div>
+            <p></p>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+<p></p>
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

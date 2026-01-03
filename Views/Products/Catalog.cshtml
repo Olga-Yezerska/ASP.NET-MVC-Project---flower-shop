@@ -1,0 +1,54 @@
+﻿@model IEnumerable<Project.Models.Product>
+@{
+    ViewData["Title"] = "Catalog";
+    ViewData["BodyClass"] = "main-page catalog-view"; 
+}
+<h2>Catalog</h2>
+<div class="catalog-container">
+    <aside class="catalog-sidebar">
+        <h3>Filter</h3>
+        <form method="get" asp-action="Catalog" asp-controller="Products">
+        <label>Category:</label>
+        <select class="form-select mb-3" name="category">
+            <option value="All">All Products</option>
+            <option value="Flowers">Flowers</option>
+            <option value="Bouquets">Bouquets</option>
+        </select>
+        <label>Color:</label>
+        <select class="form-select mb-3" name="color">
+            <option value="All">All Colors</option>
+            <option value="Red">Red</option>
+            <option value="Blue">Blue</option>
+            <option value="Pink">Pink</option>
+            <option value="Orange">Orange</option>
+            <option value="Purple">Purple</option>
+            <option value="White">White</option>
+        </select>
+        <label>Price:</label>
+        <select class="form-select mb-3" name="priceOrder">
+            <option value="LowHigh">Low to High</option>
+            <option value="HighLow">High to Low</option>
+        </select>
+        <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Filter</button>
+        <a href="@Url.Action("Catalog", "Products")" class="btn btn-secondary">Reset</a>
+        </div>
+        </form>
+    </aside>
+    <section class="products-grid" id="catalog-product-grid">
+        @foreach (var product in Model)
+        {
+            <div class="product-card">
+                <img src="@product.ImagePath" alt="@product.Name" />
+                <div class="card-footer">
+                    <span>@product.Name</span>
+                    <span>@product.Price.ToString("C")</span>
+                    <form method="post" asp-action="AddToCart" asp-controller="Cart">
+                        <input type="hidden" name="productId" value="@product.ProductId" />
+                        <button type="submit" class="btn btn-primary">Add to Cart</button>
+                    </form>
+                </div>
+            </div>
+        }
+</section>
+</div>

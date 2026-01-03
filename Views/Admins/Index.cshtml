@@ -1,0 +1,20 @@
+﻿@model IEnumerable<Project.Models.Admin>
+@{
+    ViewData["Title"] = "Index";
+    ViewData["BodyClass"] = "main-page";
+}
+<div class="admin-container">
+    <h2>Admin Panel</h2>
+    <p>Select a section to work with the database:</p>
+
+    <div class="admin-buttons">
+        <a class="admin-btn products" asp-controller="Products" asp-action="Index">Products</a>
+        <a class="admin-btn orders" asp-controller="Orders" asp-action="Index">Orders</a>
+        <a class="admin-btn clients" asp-controller="Clients" asp-action="Index">Clients</a>
+        <a class="admin-btn deliveries" asp-controller="Deliveries" asp-action="Index">Deliveries</a>
+        <a class="admin-btn payments" asp-controller="Payments" asp-action="Index">Payments</a>
+        <a class="admin-btn reports" asp-controller="Reports" asp-action="Index">Reports</a>
+        <a class="admin-btn reviews" asp-controller="Reviews" asp-action="Index">Reviews</a>
+        <a class="admin-btn orderItems" asp-controller="OrderItems" asp-action="Index">Order Items</a>
+    </div>
+</div>

@@ -1,0 +1,54 @@
+﻿@model Project.Models.OrderItem
+
+@{
+    ViewData["Title"] = "Edit Order Item";
+    ViewData["BodyClass"] = "main-page";
+}
+
+<h2>Edit Order Item</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <input type="hidden" asp-for="OrderItemId" />
+
+            <div class="form-group mb-3">
+                <label>Order</label>
+                <input class="form-control" value="@Model.OrderId" readonly />
+            </div>
+
+            <div class="form-group mb-3">
+                <label>Product</label>
+                <input class="form-control" value="@Model.Product.Name" readonly />
+            </div>
+
+            <div class="form-group mb-3">
+                <label>Price</label>
+                <input class="form-control" value="@Model.Price" readonly />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Quantity" class="control-label"></label>
+                <input asp-for="Quantity" class="form-control" />
+                <span asp-validation-for="Quantity" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

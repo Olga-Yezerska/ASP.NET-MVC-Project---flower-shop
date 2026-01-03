@@ -1,0 +1,16 @@
+﻿@model IEnumerable<Project.Models.Delivery>
+@{
+    ViewData["Title"] = "My Deliveries";
+    ViewData["BodyClass"] = "main-page";
+}
+<h2>My Deliveries</h2>
+@foreach (var delivery in Model)
+{
+    <div class="card mb-3 p-3">
+        <h4>Order #@delivery.OrderId — @delivery.Status</h4>
+        <p>Date: @(delivery.DeliveryDate.ToString("g"))</p>
+        <p>Courier ID: <strong>@delivery.CourierId</strong></p>
+        <p>Address: <strong>@delivery.Address</strong></p>
+    </div>
+}
+<a asp-controller="Products" asp-action="Catalog" class="btn btn-primary">Back to Catalog</a>

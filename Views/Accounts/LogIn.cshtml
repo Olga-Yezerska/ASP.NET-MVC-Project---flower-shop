@@ -1,0 +1,30 @@
+﻿@{
+    ViewData["Title"] = "Login";
+    ViewData["BodyClass"] = "main-page";
+}
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger mt-3">
+        @ViewBag.Error
+    </div>
+}
+<div class="login-container">
+    <h2>Login to the system</h2>
+    <form asp-action="Login" method="post">
+        <div class="form-group">
+            <label>Username:</label>
+            <input type="text" name="username" class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label>Password:</label>
+            <input type="password" name="password" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-primary mt-2">Log in</button>
+    </form>
+    <img src="~/images/img1.png" alt="Flowers" id="img1" />
+    <img src="~/images/img4.png" alt="Flowers" id="img2" />
+    <img src="~/images/img6.png" alt="Flowers" id="img3" />
+    <img src="~/images/img2.png" alt="Flowers" id="img4" />
+    <img src="~/images/img5.png" alt="Flowers" id="img5" />
+    <img src="~/images/img7.png" alt="Flowers" id="img7" />
+</div>
